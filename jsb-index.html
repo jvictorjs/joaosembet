@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>joaosembet • Perfil do Instagram</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Container principal: 100% no mobile e centralizado até 935px no desktop */
+        .profile-container {
+            width: 100%;
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 16px 16px 48px 16px;
+        }
+
+        /* Layout Mobile (< 736px) */
+        .profile-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            grid-template-rows: auto auto;
+            column-gap: 20px;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #dbdbdb;
+        }
+
+        .avatar-container {
+            grid-column: 1;
+            grid-row: 1;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .avatar-ring {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 1px solid #dbdbdb;
+            padding: 2px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .avatar-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Bloco de usuário + selo verificado + subtítulo */
+        .profile-identity {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .username-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .username {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .verified-badge {
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .profile-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: #262626;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        /* Seção da Bio */
+        .bio-section {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            margin-top: 14px;
+            font-size: 14px;
+            color: #000000;
+            line-height: 1.4;
+        }
+
+        .bio-text {
+            white-space: pre-line;
+        }
+
+        /* Barra de abas estilo Instagram */
+        .profile-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: -1px;
+        }
+
+        .tab-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 0;
+            border-top: 1px solid #000000;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #000000;
+            text-transform: uppercase;
+        }
+
+        /* Grade de Postagens (3 por linha) */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .post-card {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background-color: #f8f9fa;
+            border: 1px solid #efefef;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+            transition: background-color 0.15s ease;
+        }
+
+        .post-card:hover {
+            background-color: #f0f2f5;
+        }
+
+        .post-card > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Ícone de carrossel no canto superior direito do card */
+        .carousel-badge-icon {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 3;
+            color: #ffffff;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+            pointer-events: none;
+        }
+
+        /* Capa visual do Guia na grade */
+        .post-card.has-cover {
+            padding: 0;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
+            border: none;
+        }
+
+        .grid-cover-preview {
+            width: 100%;
+            height: 100%;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            color: #ffffff;
+            z-index: 1;
+        }
+
+        .grid-cover-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: #0095f6;
+            color: #ffffff;
+            font-size: clamp(7px, 1.5vw, 10px);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .grid-cover-title {
+            font-size: clamp(11px, 2.5vw, 21px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .grid-cover-title span {
+            color: #38bdf8;
+        }
+
+        .grid-cover-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: clamp(8px, 1.4vw, 11px);
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .post-placeholder-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1c1e21;
+            line-height: 1.35;
+            word-break: break-word;
+            z-index: 1;
+        }
+
+        .post-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 2;
+        }
+
+        .post-card:hover .post-hover-overlay {
+            opacity: 1;
+        }
+
+        /* Modal estilo Instagram Web (Mobile-first sem cortes) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 46px 12px 16px 12px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-close-btn {
+            position: fixed;
+            top: 8px;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 1010;
+            padding: 4px 8px;
+        }
+
+        /* Setas externas (entre posts) ocultas no mobile para não cobrir o card/legenda */
+        .modal-nav-btn {
+            display: none;
+        }
+
+        .modal-dialog {
+            background: #ffffff;
+            width: 100%;
+            max-width: 960px;
+            max-height: calc(100vh - 62px);
+            border-radius: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Lado superior (mobile) / esquerdo (desktop) do modal */
+        .modal-media-pane {
+            background: #111827;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            padding: 38px 14px 32px 14px;
+            user-select: none;
+        }
+
+        .modal-media-pane > img,
+        .modal-media-pane > a > img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
+        /* Controles internos do Carrossel (estilo Instagram) */
+        .carousel-counter-pill {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            z-index: 5;
+            letter-spacing: 0.02em;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .carousel-arrow:hover {
+            background: #ffffff;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .carousel-arrow.prev {
+            left: 6px;
+        }
+
+        .carousel-arrow.next {
+            right: 6px;
+        }
+
+        .carousel-arrow.hidden {
+            display: none;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 5;
+        }
+
+        .carousel-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            border: none;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .carousel-dot.active {
+            background: #0095f6;
+            transform: scale(1.25);
+        }
+
+        /* Estilo padrão "Texto + Postagem Twitter/X" (compacto no mobile) */
+        .tweet-slide-canvas {
+            width: 100%;
+            max-width: 460px;
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            color: #0f1419;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Variação visual de alto impacto para a Capa (Slide 1) */
+        .tweet-slide-canvas.is-cover {
+            background: linear-gradient(155deg, #0f172a 0%, #1e293b 65%, #0c4a6e 100%);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 16px 14px;
+        }
+
+        .tweet-slide-canvas.is-cover .tweet-card-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #f8fafc;
+        }
+
+        .tweet-slide-canvas.is-cover .tweet-author-name {
+            color: #ffffff;
+        }
+
+        .tweet-slide-canvas.is-cover .tweet-author-handle,
+        .tweet-slide-canvas.is-cover .tweet-meta-footer {
+            color: #94a3b8;
+        }
+
+        .cover-headline-block {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .cover-eyebrow {
+            display: inline-block;
+            align-self: flex-start;
+            background: #0095f6;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .cover-main-title {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.18;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .cover-main-title span {
+            color: #38bdf8;
+        }
+
+        .tweet-top-headline {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .tweet-step-pill {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #0284c7;
+            background: #e0f2fe;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        /* Card interno estilo postagem do Twitter/X */
+        .tweet-card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tweet-user-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .tweet-user-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tweet-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .tweet-user-names {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .tweet-author-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f1419;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tweet-author-handle {
+            font-size: 12px;
+            color: #536471;
+        }
+
+        .tweet-x-logo {
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .tweet-body-text {
+            font-size: 13px;
+            line-height: 1.44;
+            color: inherit;
+            white-space: pre-line;
+        }
+
+        .tweet-body-text strong {
+            font-weight: 700;
+        }
+
+        .tweet-meta-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #536471;
+            padding-top: 6px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .modal-media-placeholder {
+            background: #18191a;
+            border: 1px solid #333538;
+            border-radius: 12px;
+            padding: 28px 20px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-media-placeholder-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+
+        .modal-media-placeholder-hint {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #a8a8a8;
+        }
+
+        /* Área do perfil + legenda */
+        .modal-details-pane {
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .modal-author-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .modal-author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #dbdbdb;
+            flex-shrink: 0;
+        }
+
+        .modal-author-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .modal-caption-area {
+            padding: 14px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .modal-caption-text {
+            font-size: 13.5px;
+            line-height: 1.46;
+            color: #000000;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .modal-caption-text a {
+            color: #00376b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .modal-caption-text a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-caption-username {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .modal-external-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 9px 14px;
+            background-color: #0095f6;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+        }
+
+        .modal-external-link:hover {
+            background-color: #1877f2;
+        }
+
+        .modal-footer-actions {
+            padding: 12px 14px;
+            border-top: 1px solid #efefef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #737373;
+            font-size: 12px;
+            background: #ffffff;
+        }
+
+        .modal-icons {
+            display: flex;
+            align-items: center;
+            color: #000000;
+        }
+
+        .like-btn {
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            transition: transform 0.15s ease;
+        }
+
+        .like-btn:hover {
+            opacity: 0.7;
+        }
+
+        .like-btn:active {
+            transform: scale(1.2);
+        }
+
+        .like-btn.liked {
+            color: #ff3040;
+        }
+
+        .like-btn.liked:hover {
+            opacity: 1;
+        }
+
+        .like-btn.liked svg {
+            fill: #ff3040;
+            stroke: #ff3040;
+        }
+
+        /* Layout Desktop (>= 736px) */
+        @media (min-width: 736px) {
+            .profile-container {
+                padding: 36px 20px 60px 20px;
+            }
+
+            .profile-header {
+                grid-template-columns: 290px 1fr;
+                grid-template-rows: auto 1fr;
+                column-gap: 30px;
+                align-items: start;
+                padding-bottom: 44px;
+            }
+
+            .avatar-container {
+                grid-column: 1;
+                grid-row: 1 / 3;
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .avatar-ring {
+                width: 150px;
+                height: 150px;
+                padding: 3px;
+            }
+
+            .profile-identity {
+                grid-column: 2;
+                grid-row: 1;
+                padding-top: 4px;
+            }
+
+            .username {
+                font-size: 22px;
+            }
+
+            .profile-subtitle {
+                font-size: 15px;
+                margin-top: 4px;
+            }
+
+            .bio-section {
+                grid-column: 2;
+                grid-row: 2;
+                margin-top: 16px;
+                line-height: 1.45;
+            }
+
+            .grid-cover-preview {
+                padding: 20px;
+            }
+
+            .post-card:not(.has-cover) {
+                padding: 20px;
+            }
+
+            .post-placeholder-text {
+                font-size: 16px;
+            }
+
+            /* Modal lado a lado no Desktop (estilo Instagram Web) */
+            .modal-backdrop {
+                padding: 20px;
+            }
+
+            .modal-close-btn {
+                top: 14px;
+                right: 18px;
+            }
+
+            .modal-nav-btn {
+                position: fixed;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba(255, 255, 255, 0.92);
+                border: none;
+                color: #000000;
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                font-size: 18px;
+                font-weight: 700;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1010;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            }
+
+            .modal-nav-btn.prev {
+                left: 14px;
+            }
+
+            .modal-nav-btn.next {
+                right: 14px;
+            }
+
+            .modal-nav-btn:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
+
+            .modal-dialog {
+                flex-direction: row;
+                height: 610px;
+                max-height: 90vh;
+                border-radius: 4px;
+                overflow: hidden;
+            }
+
+            .modal-media-pane {
+                flex: 1;
+                flex-shrink: 1;
+                min-height: auto;
+                padding: 28px 44px 40px 44px;
+                overflow-y: auto;
+            }
+
+            .modal-media-pane > img,
+            .modal-media-pane > a > img {
+                max-height: 100%;
+            }
+
+            .carousel-counter-pill {
+                top: 12px;
+                right: 12px;
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+
+            .carousel-arrow {
+                width: 32px;
+                height: 32px;
+            }
+
+            .carousel-arrow.prev {
+                left: 10px;
+            }
+
+            .carousel-arrow.next {
+                right: 10px;
+            }
+
+            .tweet-slide-canvas {
+                border-radius: 16px;
+                padding: 20px;
+                gap: 14px;
+            }
+
+            .tweet-slide-canvas.is-cover {
+                padding: 24px 22px;
+            }
+
+            .cover-eyebrow {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+
+            .cover-main-title {
+                font-size: 27px;
+            }
+
+            .tweet-top-headline {
+                font-size: 20px;
+            }
+
+            .tweet-step-pill {
+                font-size: 11px;
+                padding: 3px 8px;
+                margin-bottom: 6px;
+            }
+
+            .tweet-card-box {
+                border-radius: 14px;
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .tweet-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .tweet-author-name {
+                font-size: 14px;
+            }
+
+            .tweet-author-handle {
+                font-size: 13px;
+            }
+
+            .tweet-body-text {
+                font-size: 15px;
+                line-height: 1.48;
+            }
+
+            .tweet-meta-footer {
+                font-size: 12px;
+                padding-top: 8px;
+            }
+
+            .modal-details-pane {
+                width: 360px;
+                min-width: 360px;
+                border-left: 1px solid #efefef;
+                overflow-y: auto;
+            }
+
+            .modal-author-header {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+
+            .modal-author-avatar {
+                width: 32px;
+                height: 32px;
+            }
+
+            .modal-caption-area {
+                padding: 16px;
+                flex: 1;
+                overflow-y: auto;
+                gap: 12px;
+            }
+
+            .modal-caption-text {
+                font-size: 14px;
+                line-height: 1.48;
+            }
+
+            .modal-footer-actions {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="profile-container">
+        <header class="profile-header">
+            <!-- Avatar -->
+            <div class="avatar-container">
+                <div class="avatar-ring">
+                    <img src="" alt="Avatar">
+                </div>
+            </div>
+
+            <!-- Identificação do perfil (arroba + selo + subtítulo) -->
+            <div class="profile-identity">
+                <div class="username-row">
+                    <h1 class="username">joaosembet</h1>
+                    <svg class="verified-badge" aria-label="Verificado" viewBox="0 0 40 40" width="18" height="18" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill="#0095F6"/>
+                    </svg>
+                </div>
+                <p class="profile-subtitle">João Victor | ajudo você a largar o vício</p>
+            </div>
+
+            <!-- Bio -->
+            <div class="bio-section">
+                <div class="bio-text">🎰 Ex-apostador 2009-2025
+💸 Perdi tudo e devo 750mil
+🤝 Transformei a dor da depressão na missão de ajudar outros
+🎯 Meta juntar 1.000.000 de reais
+🎯 Meta de seguidores no Instagram: 1.000
+🎯 Meta de inscritos no YouTube: 3.000</div>
+            </div>
+        </header>
+
+        <!-- Aba de Publicações -->
+        <nav class="profile-tabs" aria-label="Abas do perfil">
+            <div class="tab-item">
+                <svg aria-label="Publicações" fill="currentColor" height="12" viewBox="0 0 24 24" width="12">
+                    <rect fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="18" x="3" y="3"></rect>
+                    <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="9.015" x2="9.015" y1="3" y2="21"></line>
+                    <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="14.985" x2="14.985" y1="3" y2="21"></line>
+                    <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="21" x2="3" y1="9.015" y2="9.015"></line>
+                    <line fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" x1="21" x2="3" y1="14.985" y2="14.985"></line>
+                </svg>
+                <span>Publicações</span>
+            </div>
+        </nav>
+
+        <!-- Grade com 7 posts (3 por linha) -->
+        <section class="posts-grid" id="postsGrid" aria-label="Grade de postagens"></section>
+    </main>
+
+    <!-- Modal estilo Instagram Desktop / Mobile -->
+    <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar">&times;</button>
+        <button class="modal-nav-btn prev" id="modalPrevBtn" aria-label="Post anterior">&#8249;</button>
+        <button class="modal-nav-btn next" id="modalNextBtn" aria-label="Próximo post">&#8250;</button>
+
+        <div class="modal-dialog" id="modalDialog">
+            <!-- Área da imagem/conteúdo do post -->
+            <div class="modal-media-pane" id="modalMediaPane"></div>
+
+            <!-- Área lateral (desktop) / inferior (mobile) com perfil e legenda -->
+            <div class="modal-details-pane">
+                <div class="modal-author-header">
+                    <img class="modal-author-avatar" src="" alt="joaosembet">
+                    <div class="modal-author-name">
+                        <span>joaosembet</span>
+                        <svg aria-label="Verificado" viewBox="0 0 40 40" width="14" height="14" fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill="#0095F6"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="modal-caption-area">
+                    <img class="modal-author-avatar" src="" alt="joaosembet">
+                    <div>
+                        <div class="modal-caption-text">
+                            <span class="modal-caption-username">joaosembet</span><span id="modalCaptionContent"></span>
+                        </div>
+                        <div id="modalLinkContainer"></div>
+                    </div>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <div class="modal-icons">
+                        <button type="button" class="like-btn" id="modalLikeBtn" aria-label="Curtir" aria-pressed="false">
+                            <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24">
+                                <path d="M16.792 3.904A4.989 4.989 0 0 1 21.5 9.122c0 3.072-2.652 4.959-5.197 7.222-2.512 2.243-3.865 3.469-4.303 3.752-.477-.309-2.143-1.823-4.303-3.752C5.141 14.072 2.5 12.167 2.5 9.122a4.989 4.989 0 0 1 4.708-5.218 4.21 4.21 0 0 1 3.675 1.941c.84 1.175.98 1.763 1.12 1.763s.278-.588 1.11-1.766a4.17 4.17 0 0 1 3.679-1.938Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <span id="modalCounter">1 / 7</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+            '<rect width="100" height="100" fill="#0f172a"/>' +
+            '<text x="50" y="58" font-family="Arial,sans-serif" font-size="36" font-weight="bold" fill="#38bdf8" text-anchor="middle">JV</text>' +
+            '</svg>'
+        );
+
+        const AVATAR_SRC = "avatar.jpg";
+
+        document.querySelectorAll(".avatar-ring img, .modal-author-avatar").forEach((img) => {
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = window.FALLBACK_AVATAR;
+            };
+            img.src = AVATAR_SRC;
+        });
+
+        const VERIFIED_SVG = `
+            <svg aria-label="Verificado" viewBox="0 0 40 40" width="14" height="14" fill="none" style="flex-shrink:0;">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill="#0095F6"/>
+            </svg>
+        `;
+
+        const X_LOGO_SVG = `
+            <svg class="tweet-x-logo" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        `;
+
+        const CAROUSEL_BADGE_SVG = `
+            <svg class="carousel-badge-icon" viewBox="0 0 48 48" width="20" height="20" fill="currentColor" aria-label="Carrossel">
+                <path d="M34.8 29.7V11c0-2.9-2.3-5.2-5.2-5.2H11c-2.9 0-5.2 2.3-5.2 5.2v18.7c0 2.9 2.3 5.2 5.2 5.2h18.7c2.8-.1 5.1-2.4 5.1-5.2zM39.2 15v16.1c0 4.5-3.7 8.2-8.2 8.2H14.9c-.6 0-.9.7-.5 1.1 1 1.1 2.4 1.8 4.1 1.8h13.4c5.7 0 10.3-4.6 10.3-10.3V18.5c0-1.6-.7-3.1-1.8-4.1-.5-.4-1.2 0-1.2.6z"/>
+            </svg>
+        `;
+
+        const PDF_URL = "https://euconsigoparar.com.br/@joaosembet_10_passos_superar_apostas_v7_alta_qualidade.pdf";
+
+        const posts = [
+            {
+                title: "Minha história com as bets: a verdade cruel",
+                image: "post1-1.jpeg",
+                link: "https://www.youtube.com/watch?v=MBEbmf-3t2c",
+                linkLabel: "Assistir vídeo no YouTube",
+                caption: `MINHA HISTÓRIA COM AS BETS: A VERDADE CRUEL 🛑🎰
+
+Durante 16 anos (de 2009 a 2025), eu achei que tinha controle sobre as apostas. Começou como uma simples diversão no futebol, com pequenos ganhos que alimentavam a ilusão de dinheiro fácil.
+
+Mas o jogo não foi feito para você vencer. Para tentar recuperar cada perda, entrei no giro dos cartões de crédito, fiz empréstimos atrás de empréstimos e acumulei um rombo de R$ 750.000,00 em dívidas.
+
+Mais caro do que o dinheiro perdido foi o preço na minha saúde mental: noites sem dormir, crises de ansiedade, depressão profunda e o afastamento das pessoas que eu mais amo.
+
+A virada só começou quando parei de procurar "métodos" e aceitei a realidade: a ludopatia é uma doença (CID F63.0). Com tratamento psiquiátrico, terapia contínua e o acolhimento do Instituto de Apoio ao Apostador (IAA), fiz minha última aposta no dia 13/07/2025.
+
+🎥 Gravei um relato aberto e sem filtros contando toda essa trajetória no meu canal do YouTube:
+https://www.youtube.com/watch?v=MBEbmf-3t2c
+
+Se você ou alguém próximo está preso nesse ciclo, saiba que existe saída. Compartilhe este post com quem precisa abrir os olhos hoje. 🤝
+
+#joaosembet #paredeapostar #ludopatia #vicioemapostas #apostasesportivas #saudemental #euconsigoparar`,
+                liked: false,
+                slides: [
+                    "post1-1.jpeg",
+                    "post1-2.jpeg",
+                    "post1-3.jpeg",
+                    "post1-4.jpeg",
+                    "post1-5.jpeg",
+                    "post1-6.jpeg",
+                    "post1-7.jpeg"
+                ]
+            },
+            {
+                title: "10 passos para superar o vício",
+                image: "",
+                hasCustomCover: true,
+                link: PDF_URL,
+                linkLabel: "Baixar PDF completo (10 Passos)",
+                caption: `10 PASSOS PARA PARAR DE APOSTAR 🛑🎰
+
+Baseado na minha vivência real de superação (2009–2025), reuni neste guia prático as 10 etapas fundamentais para quem busca retomar o controle da própria vida contra as apostas esportivas, tigrinho e cassinos online.
+
+Arraste para o lado e confira cada um dos 10 passos 👉
+
+📥 Baixe gratuitamente o guia completo em PDF de alta qualidade no link abaixo:
+${PDF_URL}
+
+⚠️ Atenção: Este material não substitui acompanhamento médico e psicológico especializado.
+
+#joaosembet #paredeapostar #ludopatia #vicioemapostas #saudemental #euconsigoparar`,
+                liked: false,
+                slides: [
+                    {
+                        isCover: true,
+                        eyebrow: "Guia Prático de Recuperação",
+                        coverTitle: `10 PASSOS PARA <span>SUPERAR O VÍCIO</span> EM APOSTAS`,
+                        tweetText: `Perdi tudo e cheguei a dever R$ 750 mil depois de 16 anos apostando (2009–2025).\n\nTransformei essa dor em um manual prático com os <strong>10 passos reais</strong> que me ajudaram a retomar o controle da minha vida.\n\nArraste para o lado e salve este post 👉`,
+                        footerLeft: "euconsigoparar.com.br",
+                        footerRight: "Arraste →"
+                    },
+                    {
+                        stepBadge: "Passo 1 de 10",
+                        headline: "1. Aceitação",
+                        tweetText: `Pare de enxergar as perdas como uma mera falha de "controle emocional" ou falta de um "método perfeito".\n\nÉ preciso aceitar que o vício é uma doença, classificada pela OMS como <strong>Jogo Patológico / Ludopatia (CID F63.0)</strong>.\n\nReconhecer que o problema existe é o verdadeiro início da caminhada por uma vida melhor.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "2 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 2 de 10",
+                        headline: "2. Transferência da Gestão Financeira",
+                        tweetText: `Repasse temporariamente o controle do seu dinheiro e das suas contas bancárias para uma pessoa de confiança (amigos, familiares, cônjuge).\n\nIsso cria uma <strong>barreira física</strong> contra o impulso imediato de depositar e apostar.\n\nQuando você tiver superado o vício, poderá reassumir o controle aos poucos.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "3 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 3 de 10",
+                        headline: "3. Parar de pegar empréstimos e Inadimplência Estratégica",
+                        tweetText: `Interrompa completamente o ciclo de pegar empréstimos para cobrir outras dívidas.\n\nPriorize sua sobrevivência e as despesas básicas da casa, mesmo que isso signifique sujar o nome no Serasa e perder acesso ao crédito.\n\n<strong>Sua saúde mental vem primeiro.</strong> No futuro, você quitará essas dívidas com desconto.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "4 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 4 de 10",
+                        headline: "4. Participação em Grupos de Apoio",
+                        tweetText: `Frequente encontros de acolhimento, como o <strong>Instituto de Apoio ao Apostador (IAA)</strong> ou os <strong>Jogadores Anônimos</strong>.\n\nEsses espaços oferecem um ambiente seguro para desabafar sem julgamentos e perceber que você não está sozinho.\n\nEstar com quem sabe exatamente o que você passou muda tudo.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "5 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 5 de 10",
+                        headline: "5. Acompanhamento Psicológico e Psiquiátrico",
+                        tweetText: `Busque um <strong>psiquiatra</strong> para tratar sequelas como insônia severa, depressão e ansiedade profunda — existem medicações específicas que reduzem o impulso de jogar.\n\nEm conjunto, faça <strong>terapia psicológica contínua</strong> para identificar gatilhos e quebrar os padrões distorcidos criados pela mente viciada.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "6 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 6 de 10",
+                        headline: "6. Atividades Físicas",
+                        tweetText: `Insira exercícios físicos na sua rotina: pedalar, fazer academia, dançar, correr ou caminhar.\n\nO esporte ajuda o cérebro a <strong>recalibrar o sistema de recompensas</strong> e a produção natural de dopamina, fazendo você voltar a encontrar prazer nas atividades saudáveis do dia a dia.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "7 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 7 de 10",
+                        headline: "7. Ressignificação Mental do Prêmio (Dinheiro Sujo)",
+                        tweetText: `Crie aversão ao jogo mentalizando que qualquer prêmio ganho nas apostas é <strong>"dinheiro sujo"</strong>.\n\nEle não cai do céu: é proveniente do adoecimento, do desespero e das dívidas de outras pessoas vulneráveis que também sofrem com a dependência.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "8 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 8 de 10",
+                        headline: "8. Paciência com o Tempo de Cura",
+                        tweetText: `Entenda que você precisará de <strong>meses ou até anos</strong> para se recuperar completamente da abstinência e dos danos causados pelo jogo.\n\nNão apresse o tratamento nem faça o desmame das medicações por conta própria. Dê tempo ao seu corpo e à sua mente para se curarem.`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "9 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 9 de 10",
+                        headline: "9. Redescoberta dos Prazeres e Resgate Social",
+                        tweetText: `O excesso de dopamina das apostas faz outras atividades perderem a graça, levando ao isolamento.\n\nReconecte-se sem pressa com família, amigos, shows, esportes e hobbies. Não se force se não se sentir bem no início — o cérebro precisa de tempo para recalibrar.\n\n<strong>Uma hora o brilho volta.</strong>`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "10 / 12"
+                    },
+                    {
+                        stepBadge: "Passo 10 de 10",
+                        headline: "10. Técnica de Bloqueio de Impulsos",
+                        tweetText: `Ao sentir vontade de apostar, aplique esta sequência lógica:\n\n1️⃣ Lembre-se de quantos dias você já está "limpo".\n2️⃣ Reforce a ideia do dinheiro sujo.\n3️⃣ Relembre todo o sofrimento que o jogo lhe causou (ansiedade, insônia, desespero e dívidas).\n\n<strong>Não troque a sua paz por uma aposta.</strong>`,
+                        footerLeft: "10 Passos para Parar de Apostar",
+                        footerRight: "11 / 12"
+                    },
+                    {
+                        isCover: true,
+                        eyebrow: "Material Gratuito em PDF",
+                        coverTitle: `BAIXE O GUIA COMPLETO: <span>O LINK ESTÁ NA LEGENDA</span> 👇`,
+                        tweetText: `Quer salvar, imprimir ou compartilhar este manual completo em alta qualidade?\n\n📄 <strong>O link direto para baixar o PDF dos 10 Passos está na legenda deste post!</strong>\n\nAcompanhe também o contador de dias limpos em <strong>euconsigoparar.com.br</strong>.`,
+                        footerLeft: "Clique no link na legenda →",
+                        footerRight: "12 / 12"
+                    }
+                ]
+            },
+            {
+                title: "siga nas redes sociais kwai, tiktok, X, telegram, instagram, facebook",
+                image: "post3.jpg",
+                link: "",
+                linkLabel: "Abrir redes sociais",
+                caption: "Siga nas redes sociais: Kwai, TikTok, X, Telegram, Instagram e Facebook (@joaosembet)\n\nEspaço reservado para os links e @ das redes sociais.",
+                liked: false
+            },
+            {
+                title: "inscreva-se no canal do youtube",
+                image: "post4.jpg",
+                link: "",
+                linkLabel: "Ir para o YouTube",
+                caption: "Inscreva-se no canal do YouTube (@joaosembet)\n\nEspaço reservado para a legenda e link do canal.",
+                liked: false
+            },
+            {
+                title: "Instituto de Apoio Ao Apostador",
+                image: "post5.jpg",
+                link: "",
+                linkLabel: "Conhecer o Instituto",
+                caption: "Instituto de Apoio ao Apostador — Grupo de acolhimento\n\nEspaço reservado para informações sobre o Instituto de Apoio ao Apostador.",
+                liked: false
+            },
+            {
+                title: "dê aquela força: apoie o meu trabalho (chave pix: ajuda@joaosembet.com)",
+                image: "post6.jpg",
+                link: "",
+                linkLabel: "Apoiar o projeto",
+                caption: "Dê aquela força: apoie o meu trabalho\n\nChave PIX: ajuda@joaosembet.com",
+                liked: false
+            },
+            {
+                title: "Contador de dias sem apostar — euconsigoparar.com.br",
+                image: "post7.jpg",
+                link: "https://euconsigoparar.com.br",
+                linkLabel: "Abrir contador de dias",
+                caption: `CONTADOR DE DIAS SEM APOSTAR 🔢🛑
+
+"Eu escolhi parar. Eu consigo parar."
+
+Cada dia longe das apostas é uma vitória real na reconstrução da sua vida, da sua mente e da sua liberdade.
+
+Acompanhe a minha contagem ao vivo e comece a registrar os seus próprios dias limpos gratuitamente em:
+https://euconsigoparar.com.br
+
+Um dia de cada vez. 🤝
+
+#joaosembet #euconsigoparar #paredeapostar #ludopatia #umdiadecadavez #vicioemapostas`,
+                liked: false
+            }
+        ];
+
+        const postsGrid = document.getElementById("postsGrid");
+        const postModal = document.getElementById("postModal");
+        const modalDialog = document.getElementById("modalDialog");
+        const modalMediaPane = document.getElementById("modalMediaPane");
+        const modalCaptionContent = document.getElementById("modalCaptionContent");
+        const modalLinkContainer = document.getElementById("modalLinkContainer");
+        const modalLikeBtn = document.getElementById("modalLikeBtn");
+        const modalCounter = document.getElementById("modalCounter");
+        const modalCloseBtn = document.getElementById("modalCloseBtn");
+        const modalPrevBtn = document.getElementById("modalPrevBtn");
+        const modalNextBtn = document.getElementById("modalNextBtn");
+
+        let currentPostIndex = 0;
+        let currentSlideIndex = 0;
+        let touchStartX = 0;
+
+        function renderCaptionWithLinks(container, text) {
+            container.innerHTML = "";
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            const parts = text.split(urlRegex);
+            parts.forEach((part) => {
+                if (/^https?:\/\//.test(part)) {
+                    const a = document.createElement("a");
+                    a.href = part;
+                    a.target = "_blank";
+                    a.rel = "noopener noreferrer";
+                    a.textContent = part;
+                    container.appendChild(a);
+                } else {
+                    container.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
+        function renderGrid() {
+            postsGrid.innerHTML = "";
+            posts.forEach((post, index) => {
+                const card = document.createElement("article");
+                card.className = "post-card";
+                card.setAttribute("tabindex", "0");
+                card.setAttribute("role", "button");
+                card.setAttribute("aria-label", post.title);
+
+                if (post.slides && post.slides.length > 1) {
+                    card.insertAdjacentHTML("beforeend", CAROUSEL_BADGE_SVG);
+                }
+
+                if (post.image) {
+                    const img = document.createElement("img");
+                    img.src = post.image;
+                    img.alt = post.title;
+                    img.onerror = function () {
+                        this.remove();
+                        const fallback = document.createElement("span");
+                        fallback.className = "post-placeholder-text";
+                        fallback.textContent = post.title;
+                        card.insertBefore(fallback, card.firstChild);
+                    };
+                    card.appendChild(img);
+                } else if (post.hasCustomCover) {
+                    card.classList.add("has-cover");
+                    card.insertAdjacentHTML("beforeend", `
+                        <div class="grid-cover-preview">
+                            <span class="grid-cover-tag">Guia • 10 Passos</span>
+                            <div class="grid-cover-title">10 PASSOS PARA <span>SUPERAR O VÍCIO</span></div>
+                            <div class="grid-cover-footer">
+                                <span>@joaosembet</span>
+                                <span>12 slides</span>
+                            </div>
+                        </div>
+                    `);
+                } else {
+                    const textEl = document.createElement("span");
+                    textEl.className = "post-placeholder-text";
+                    textEl.textContent = post.title;
+                    card.appendChild(textEl);
+                }
+
+                const overlay = document.createElement("div");
+                overlay.className = "post-hover-overlay";
+                card.appendChild(overlay);
+
+                card.addEventListener("click", () => openModal(index));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openModal(index);
+                    }
+                });
+
+                postsGrid.appendChild(card);
+            });
+        }
+
+        function updateLikeButton() {
+            const isLiked = Boolean(posts[currentPostIndex].liked);
+            modalLikeBtn.classList.toggle("liked", isLiked);
+            modalLikeBtn.setAttribute("aria-pressed", String(isLiked));
+            modalLikeBtn.setAttribute("aria-label", isLiked ? "Descurtir" : "Curtir");
+        }
+
+        function renderCarouselSlide(post, slideIdx) {
+            const slide = post.slides[slideIdx];
+            const totalSlides = post.slides.length;
+
+            modalMediaPane.innerHTML = "";
+
+            const counterPill = document.createElement("div");
+            counterPill.className = "carousel-counter-pill";
+            counterPill.textContent = `${slideIdx + 1} / ${totalSlides}`;
+            modalMediaPane.appendChild(counterPill);
+
+            if (typeof slide === "string" || slide.image) {
+                const imgSrc = typeof slide === "string" ? slide : slide.image;
+                const img = document.createElement("img");
+                img.src = imgSrc;
+                img.alt = `${post.title} (${slideIdx + 1} de ${totalSlides})`;
+                img.id = "modalTitle";
+                img.onerror = () => {
+                    img.remove();
+                    const box = document.createElement("div");
+                    box.className = "modal-media-placeholder";
+                    box.id = "modalTitle";
+                    box.innerHTML = `
+                        <div class="modal-media-placeholder-title">${post.title} (${slideIdx + 1}/${totalSlides})</div>
+                        <div class="modal-media-placeholder-hint">Espaço reservado para ${imgSrc}</div>
+                    `;
+                    modalMediaPane.insertBefore(box, counterPill.nextSibling);
+                };
+                modalMediaPane.appendChild(img);
+            } else {
+                const slideCanvas = document.createElement("div");
+                slideCanvas.className = `tweet-slide-canvas${slide.isCover ? " is-cover" : ""}`;
+                slideCanvas.id = "modalTitle";
+
+                if (slide.isCover) {
+                    slideCanvas.innerHTML = `
+                        <div class="cover-headline-block">
+                            <span class="cover-eyebrow">${slide.eyebrow}</span>
+                            <h2 class="cover-main-title">${slide.coverTitle}</h2>
+                        </div>
+                        <div class="tweet-card-box">
+                            <div class="tweet-user-row">
+                                <div class="tweet-user-left">
+                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
+                                    <div class="tweet-user-names">
+                                        <span class="tweet-author-name">João Victor ${VERIFIED_SVG}</span>
+                                        <span class="tweet-author-handle">@joaosembet</span>
+                                    </div>
+                                </div>
+                                ${X_LOGO_SVG}
+                            </div>
+                            <div class="tweet-body-text">${slide.tweetText}</div>
+                            <div class="tweet-meta-footer">
+                                <span>${slide.footerLeft}</span>
+                                <span>${slide.footerRight}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    slideCanvas.innerHTML = `
+                        <div>
+                            <span class="tweet-step-pill">${slide.stepBadge}</span>
+                            <h2 class="tweet-top-headline">${slide.headline}</h2>
+                        </div>
+                        <div class="tweet-card-box">
+                            <div class="tweet-user-row">
+                                <div class="tweet-user-left">
+                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
+                                    <div class="tweet-user-names">
+                                        <span class="tweet-author-name">João Victor ${VERIFIED_SVG}</span>
+                                        <span class="tweet-author-handle">@joaosembet</span>
+                                    </div>
+                                </div>
+                                ${X_LOGO_SVG}
+                            </div>
+                            <div class="tweet-body-text">${slide.tweetText}</div>
+                            <div class="tweet-meta-footer">
+                                <span>${slide.footerLeft}</span>
+                                <span>${slide.footerRight}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                modalMediaPane.appendChild(slideCanvas);
+            }
+
+            const prevSlideBtn = document.createElement("button");
+            prevSlideBtn.type = "button";
+            prevSlideBtn.className = `carousel-arrow prev${slideIdx === 0 ? " hidden" : ""}`;
+            prevSlideBtn.setAttribute("aria-label", "Imagem anterior do carrossel");
+            prevSlideBtn.innerHTML = "&#8249;";
+            prevSlideBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    renderCarouselSlide(post, currentSlideIndex);
+                }
+            });
+
+            const nextSlideBtn = document.createElement("button");
+            nextSlideBtn.type = "button";
+            nextSlideBtn.className = `carousel-arrow next${slideIdx === totalSlides - 1 ? " hidden" : ""}`;
+            nextSlideBtn.setAttribute("aria-label", "Próxima imagem do carrossel");
+            nextSlideBtn.innerHTML = "&#8250;";
+            nextSlideBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (currentSlideIndex < totalSlides - 1) {
+                    currentSlideIndex++;
+                    renderCarouselSlide(post, currentSlideIndex);
+                }
+            });
+
+            modalMediaPane.appendChild(prevSlideBtn);
+            modalMediaPane.appendChild(nextSlideBtn);
+
+            const dotsContainer = document.createElement("div");
+            dotsContainer.className = "carousel-dots";
+            post.slides.forEach((_, idx) => {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = `carousel-dot${idx === slideIdx ? " active" : ""}`;
+                dot.setAttribute("aria-label", `Ir para slide ${idx + 1}`);
+                dot.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    currentSlideIndex = idx;
+                    renderCarouselSlide(post, currentSlideIndex);
+                });
+                dotsContainer.appendChild(dot);
+            });
+            modalMediaPane.appendChild(dotsContainer);
+        }
+
+        function renderPlaceholderInModal(post) {
+            modalMediaPane.innerHTML = "";
+            const box = document.createElement("div");
+            box.className = "modal-media-placeholder";
+            box.id = "modalTitle";
+
+            const title = document.createElement("div");
+            title.className = "modal-media-placeholder-title";
+            title.textContent = post.title;
+
+            const hint = document.createElement("div");
+            hint.className = "modal-media-placeholder-hint";
+            hint.textContent = "Espaço reservado para imagem do post";
+
+            box.appendChild(title);
+            box.appendChild(hint);
+            modalMediaPane.appendChild(box);
+        }
+
+        function openModal(index) {
+            currentPostIndex = index;
+            currentSlideIndex = 0;
+            const post = posts[index];
+
+            if (post.slides && post.slides.length > 0) {
+                renderCarouselSlide(post, currentSlideIndex);
+            } else {
+                modalMediaPane.innerHTML = "";
+                if (post.image) {
+                    const img = document.createElement("img");
+                    img.src = post.image;
+                    img.alt = post.title;
+                    img.onerror = () => renderPlaceholderInModal(post);
+
+                    if (post.link) {
+                        const anchor = document.createElement("a");
+                        anchor.href = post.link;
+                        anchor.target = "_blank";
+                        anchor.rel = "noopener noreferrer";
+                        anchor.appendChild(img);
+                        modalMediaPane.appendChild(anchor);
+                    } else {
+                        modalMediaPane.appendChild(img);
+                    }
+                } else {
+                    renderPlaceholderInModal(post);
+                }
+            }
+
+            renderCaptionWithLinks(modalCaptionContent, post.caption);
+
+            modalLinkContainer.innerHTML = "";
+            if (post.link) {
+                const linkBtn = document.createElement("a");
+                linkBtn.className = "modal-external-link";
+                linkBtn.href = post.link;
+                linkBtn.target = "_blank";
+                linkBtn.rel = "noopener noreferrer";
+                linkBtn.textContent = `${post.linkLabel || "Abrir link"} ↗`;
+                modalLinkContainer.appendChild(linkBtn);
+            }
+
+            updateLikeButton();
+
+            modalCounter.textContent = `${index + 1} / ${posts.length}`;
+            modalPrevBtn.disabled = index === 0;
+            modalNextBtn.disabled = index === posts.length - 1;
+
+            postModal.classList.add("active");
+            modalDialog.scrollTop = 0;
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            postModal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        modalMediaPane.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        modalMediaPane.addEventListener("touchend", (e) => {
+            const post = posts[currentPostIndex];
+            if (!post.slides || post.slides.length <= 1) return;
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diffX) > 40) {
+                if (diffX < 0 && currentSlideIndex < post.slides.length - 1) {
+                    currentSlideIndex++;
+                    renderCarouselSlide(post, currentSlideIndex);
+                } else if (diffX > 0 && currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    renderCarouselSlide(post, currentSlideIndex);
+                }
+            }
+        }, { passive: true });
+
+        modalLikeBtn.addEventListener("click", () => {
+            posts[currentPostIndex].liked = !posts[currentPostIndex].liked;
+            updateLikeButton();
+        });
+
+        modalCloseBtn.addEventListener("click", closeModal);
+
+        postModal.addEventListener("click", (e) => {
+            if (e.target === postModal) {
+                closeModal();
+            }
+        });
+
+        modalPrevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (currentPostIndex > 0) {
+                openModal(currentPostIndex - 1);
+            }
+        });
+
+        modalNextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (currentPostIndex < posts.length - 1) {
+                openModal(currentPostIndex + 1);
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!postModal.classList.contains("active")) return;
+            const post = posts[currentPostIndex];
+
+            if (e.key === "Escape") {
+                closeModal();
+            } else if (e.key === "ArrowRight") {
+                if (post.slides && currentSlideIndex < post.slides.length - 1) {
+                    currentSlideIndex++;
+                    renderCarouselSlide(post, currentSlideIndex);
+                } else if (currentPostIndex < posts.length - 1) {
+                    openModal(currentPostIndex + 1);
+                }
+            } else if (e.key === "ArrowLeft") {
+                if (post.slides && currentSlideIndex > 0) {
+                    currentSlideIndex--;
+                    renderCarouselSlide(post, currentSlideIndex);
+                } else if (currentPostIndex > 0) {
+                    openModal(currentPostIndex - 1);
+                }
+            }
+        });
+
+        renderGrid();
+    </script>
+</body>
+</html>
