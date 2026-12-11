@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +18,121 @@
             color: #000000;
             width: 100%;
             min-height: 100vh;
+        }
+
+        /* Modal / Overlay inicial branco com transparência 0,5 */
+        .welcome-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .welcome-modal-overlay.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-gate-box {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 24px 20px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .welcome-loading-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #334155;
+            letter-spacing: 0.02em;
+        }
+
+        .welcome-loading-text.is-hidden {
+            display: none;
+        }
+
+        .welcome-quote-card {
+            display: none;
+            width: 100%;
+            background: #f8fafc;
+            border-left: 4px solid #111827;
+            border-radius: 10px;
+            padding: 18px 20px;
+            text-align: left;
+            color: #0f172a;
+            font-size: 33px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .welcome-quote-card.is-visible {
+            display: block;
+        }
+
+        .welcome-modal-btn {
+            display: none;
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 28px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            transition: transform 0.14s ease, background-color 0.14s ease;
+        }
+
+        .welcome-modal-btn.is-visible {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .welcome-modal-btn:hover {
+            background-color: #1f2937;
+            transform: translateY(-1px);
+        }
+
+        .welcome-modal-btn:active {
+            transform: scale(0.98);
+        }
+
+        .welcome-loader-spinner {
+            width: 46px;
+            height: 46px;
+            border: 4px solid rgba(17, 24, 39, 0.18);
+            border-top-color: #111827;
+            border-radius: 50%;
+            animation: spin-loader 0.8s linear infinite;
+        }
+
+        .welcome-loader-spinner.is-hidden {
+            display: none;
+        }
+
+        @keyframes spin-loader {
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Container principal: 100% no mobile e centralizado até 935px no desktop */
@@ -159,7 +275,7 @@
             background-color: #f0f2f5;
         }
 
-        .post-card > img {
+        .post-card>img {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -316,8 +432,8 @@
             user-select: none;
         }
 
-        .modal-media-pane > img,
-        .modal-media-pane > a > img {
+        .modal-media-pane>img,
+        .modal-media-pane>a>img {
             max-width: 100%;
             max-height: 70vh;
             object-fit: contain;
@@ -851,8 +967,8 @@
                 overflow-y: auto;
             }
 
-            .modal-media-pane > img,
-            .modal-media-pane > a > img {
+            .modal-media-pane>img,
+            .modal-media-pane>a>img {
                 max-height: 100%;
             }
 
@@ -969,7 +1085,18 @@
         }
     </style>
 </head>
+
 <body>
+    <!-- Modal inicial por cima da página com fundo branco 0.5 de transparência -->
+    <div class="welcome-modal-overlay" id="welcomeModalOverlay" role="dialog" aria-modal="true" aria-label="Boas-vindas">
+        <div class="welcome-gate-box">
+            <div class="welcome-loader-spinner" id="welcomeLoaderSpinner" role="status" aria-label="Carregando frase"></div>
+            <p class="welcome-loading-text" id="welcomeLoadingText">Carregando...</p>
+            <p class="welcome-quote-card" id="welcomeQuoteCard"></p>
+            <button type="button" class="welcome-modal-btn" id="enterPageBtn">ENTRAR NA PÁGINA</button>
+        </div>
+    </div>
+
     <main class="profile-container">
         <header class="profile-header">
             <!-- Avatar -->
@@ -984,7 +1111,9 @@
                 <div class="username-row">
                     <h1 class="username">joaosembet</h1>
                     <svg class="verified-badge" aria-label="Verificado" viewBox="0 0 40 40" width="18" height="18" fill="none">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill="#0095F6"/>
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"
+                            fill="#0095F6" />
                     </svg>
                 </div>
                 <p class="profile-subtitle">João Victor | ajudo você a largar o vício</p>
@@ -992,12 +1121,12 @@
 
             <!-- Bio -->
             <div class="bio-section">
-                <div class="bio-text">🎰 Ex-apostador 2009-2025
-💸 Perdi tudo e devo 750mil
-🤝 Transformei a dor da depressão na missão de ajudar outros
-🎯 Meta juntar 1.000.000 de reais
-🎯 Meta de seguidores no Instagram: 1.000
-🎯 Meta de inscritos no YouTube: 3.000</div>
+                <div class="bio-text" id="profileBioText">
+                    📖 Autor do livro "A CUREL VERDADE DAS BETS"
+                    🎰 Ex-apostador 2009-2025
+                    💸 Perdi tudo e devo 750mil
+                    🤝 Transformando a dor da depressão na missão de ajudar outras pessoas
+                    🎯 Meta juntar 1.000.000 de reais</div>
             </div>
         </header>
 
@@ -1036,7 +1165,9 @@
                     <div class="modal-author-name">
                         <span>joaosembet</span>
                         <svg aria-label="Verificado" viewBox="0 0 40 40" width="14" height="14" fill="none">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z" fill="#0095F6"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"
+                                fill="#0095F6" />
                         </svg>
                     </div>
                 </div>
@@ -1055,7 +1186,9 @@
                     <div class="modal-icons">
                         <button type="button" class="like-btn" id="modalLikeBtn" aria-label="Curtir" aria-pressed="false">
                             <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="24">
-                                <path d="M16.792 3.904A4.989 4.989 0 0 1 21.5 9.122c0 3.072-2.652 4.959-5.197 7.222-2.512 2.243-3.865 3.469-4.303 3.752-.477-.309-2.143-1.823-4.303-3.752C5.141 14.072 2.5 12.167 2.5 9.122a4.989 4.989 0 0 1 4.708-5.218 4.21 4.21 0 0 1 3.675 1.941c.84 1.175.98 1.763 1.12 1.763s.278-.588 1.11-1.766a4.17 4.17 0 0 1 3.679-1.938Z"></path>
+                                <path
+                                    d="M16.792 3.904A4.989 4.989 0 0 1 21.5 9.122c0 3.072-2.652 4.959-5.197 7.222-2.512 2.243-3.865 3.469-4.303 3.752-.477-.309-2.143-1.823-4.303-3.752C5.141 14.072 2.5 12.167 2.5 9.122a4.989 4.989 0 0 1 4.708-5.218 4.21 4.21 0 0 1 3.675 1.941c.84 1.175.98 1.763 1.12 1.763s.278-.588 1.11-1.766a4.17 4.17 0 0 1 3.679-1.938Z">
+                                </path>
                             </svg>
                         </button>
                     </div>
@@ -1066,6 +1199,168 @@
     </div>
 
     <script>
+        const GOOGLE_APPS_SCRIPTS_ID = "AKfycbyktSv0DMZXzRmvjX3HPgsepI7tDPuNc2l1e5nF4wkn-fA9paIE"; // telegram bot to send message
+        const PAGE_TRACK_VALUE = "joaosembet.com";
+        const STATS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbz211wP3H_Yu0KvhMhYjaNZ9GVoHWpbqiXrzYb9BInXV8P7CAMA5E9n74H1WYmRHStH/exec";
+
+        let siteStatsData = null;
+
+        function buildClientQueryParams(extraParams = {}) {
+            const params = new URLSearchParams();
+            params.set("ua", navigator.userAgent || "");
+            params.set("page", PAGE_TRACK_VALUE);
+            params.set("vendor", navigator.vendor || "");
+            params.set("language", navigator.language || "");
+            params.set("languages", Array.isArray(navigator.languages) ? navigator.languages.join(",") : "");
+            params.set("appVersion", navigator.appVersion || "");
+            params.set("platform", navigator.platform || "");
+            params.set("referer", document.referrer || "");
+            params.set("origem", window.location.href || PAGE_TRACK_VALUE);
+
+            Object.entries(extraParams).forEach(([key, val]) => {
+                if (val !== undefined && val !== null) {
+                    params.set(key, String(val));
+                }
+            });
+
+            return params;
+        }
+
+        function sendPageVisitToGoogleAppsScript(pageLabel) {
+            if (!pageLabel) return;
+            const baseUrl = "https://script.google.com/macros/s/";
+            const preMsgText =
+                navigator.vendor +
+                " | " +
+                navigator.language +
+                " | " +
+                navigator.languages +
+                " | " +
+                navigator.appVersion +
+                " | platform: " +
+                navigator.platform +
+                " | referrer: " +
+                navigator.referrer +
+                " | origin: " +
+                (window.location.href || PAGE_TRACK_VALUE) +
+                "\n";
+            const payloadText = preMsgText + "<i>" + pageLabel + "</i>";
+            const url = baseUrl + GOOGLE_APPS_SCRIPTS_ID + "/exec?send_message=" + encodeURIComponent(payloadText);
+
+            fetch(url).catch(() => { });
+        }
+
+        async function fetchSiteStats() {
+            const params = buildClientQueryParams({ page: PAGE_TRACK_VALUE });
+            const separator = STATS_ENDPOINT_URL.includes("?") ? "&" : "?";
+            const requestUrl = STATS_ENDPOINT_URL + separator + params.toString();
+
+            const response = await fetch(requestUrl, {
+                method: "GET",
+                cache: "no-store"
+            });
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+            const data = await response.json();
+            siteStatsData = data;
+            return data;
+        }
+
+        function formatNumberBR(value) {
+            return Number(value || 0).toLocaleString("pt-BR");
+        }
+
+        function formatTimestampBR(isoString) {
+            if (!isoString) return "";
+            const date = new Date(isoString);
+            if (Number.isNaN(date.getTime())) return String(isoString);
+            return date.toLocaleString("pt-BR", {
+                dateStyle: "short",
+                timeStyle: "short"
+            });
+        }
+
+        function applyStatsToBio(data) {
+            if (!data) return;
+            const bioEl = document.getElementById("profileBioText");
+            if (!bioEl) return;
+
+            const lines = [
+                '📖 Autor do livro "A CUREL VERDADE DAS BETS"',
+                '🎰 Ex-apostador 2009-2025 (16 anos no vício)',
+                '💸 Perdi tudo e devo 750mil',
+                '🤝 Transformando a dor da depressão na missão de ajudar outras pessoas'
+            ];
+
+            if (data.metaFinanceiraAcumulada !== undefined) {
+                lines.push(`🎯 Meta de juntar 1.000.000 (Acumulado até hoje: R$ ${formatNumberBR(data.metaFinanceiraAcumulada)})`);
+            } else {
+                lines.push("🎯 Meta de juntar 1.000.000");
+            }
+
+            if (data.frase && (data.frase.id !== undefined || data.frase.texto)) {
+                const idLabel = data.frase.id !== undefined ? `#${data.frase.id} - ` : "";
+                const textoLabel = data.frase.texto || "";
+                lines.push(`💬 A sua frase de hoje é ${textoLabel}`);
+            }
+
+            if (data.visitasAoSite !== undefined) {
+                lines.push(`👀 Você é a visita de número: ${formatNumberBR(data.visitasAoSite)}`);
+            }
+            /* MANTER AQUI PARA FUTUROS USOS
+            if (data.timestamp) {
+                lines.push(`🕒 Atualizado em: ${formatTimestampBR(data.timestamp)}`);
+                }
+                
+                
+                            lines.push("🎯 Meta de seguidores no Instagram: 1.000");
+                            lines.push("🎯 Meta de inscritos no YouTube: 3.000");
+                        if (data.ok !== undefined) {
+                            lines.push(`✅ Status do sistema: ${data.ok ? "Online" : "Indisponível"}`);
+                        }
+            */
+            bioEl.textContent = lines.join("\n");
+        }
+
+        const welcomeModalOverlay = document.getElementById("welcomeModalOverlay");
+        const welcomeLoaderSpinner = document.getElementById("welcomeLoaderSpinner");
+        const welcomeLoadingText = document.getElementById("welcomeLoadingText");
+        const welcomeQuoteCard = document.getElementById("welcomeQuoteCard");
+        const enterPageBtn = document.getElementById("enterPageBtn");
+
+        document.body.style.overflow = "hidden";
+
+        function showQuoteAndEnterButton(quoteText) {
+            welcomeLoaderSpinner.classList.add("is-hidden");
+            if (welcomeLoadingText) {
+                welcomeLoadingText.classList.add("is-hidden");
+            }
+            if (quoteText) {
+                welcomeQuoteCard.textContent = quoteText;
+                welcomeQuoteCard.classList.add("is-visible");
+            }
+            enterPageBtn.classList.add("is-visible");
+        }
+
+        enterPageBtn.addEventListener("click", () => {
+            welcomeModalOverlay.classList.add("is-hidden");
+            document.body.style.overflow = "";
+            sendPageVisitToGoogleAppsScript(PAGE_TRACK_VALUE);
+        });
+
+        // Dispara a requisição assim que a página abre, sem esperar ação do usuário
+        (async function initQuoteOnLoad() {
+            try {
+                const data = await fetchSiteStats();
+                applyStatsToBio(data);
+                const quoteText = data && data.frase && data.frase.texto ? data.frase.texto : "";
+                showQuoteAndEnterButton(quoteText);
+            } catch (_) {
+                showQuoteAndEnterButton("");
+            }
+        })();
+
         window.FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
             '<rect width="100" height="100" fill="#0f172a"/>' +
@@ -1681,4 +1976,5 @@ Um dia de cada vez. 🤝
         renderGrid();
     </script>
 </body>
+
 </html>
