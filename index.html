@@ -1202,6 +1202,7 @@
         const GOOGLE_APPS_SCRIPTS_ID = "AKfycbyktSv0DMZXzRmvjX3HPgsepI7tDPuNc2l1e5nF4wkn-fA9paIE"; // telegram bot to send message
         const PAGE_TRACK_VALUE = "joaosembet.com";
         const STATS_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbz211wP3H_Yu0KvhMhYjaNZ9GVoHWpbqiXrzYb9BInXV8P7CAMA5E9n74H1WYmRHStH/exec";
+        let visitasAoSite = -1;
 
         let siteStatsData = null;
 
@@ -1240,9 +1241,11 @@
                 " | platform: " +
                 navigator.platform +
                 " | referrer: " +
-                navigator.referrer +
+                document.referrer +
                 " | origin: " +
                 (window.location.href || PAGE_TRACK_VALUE) +
+                " | visita #" +
+                visitasAoSite +
                 "\n";
             const payloadText = preMsgText + "<i>" + pageLabel + "</i>";
             const url = baseUrl + GOOGLE_APPS_SCRIPTS_ID + "/exec?send_message=" + encodeURIComponent(payloadText);
@@ -1306,19 +1309,18 @@
             }
 
             if (data.visitasAoSite !== undefined) {
-                lines.push(`👀 Você é a visita de número: ${formatNumberBR(data.visitasAoSite)}`);
+                lines.push(`👀 Esta página já foi visualizada ${formatNumberBR(data.visitasAoSite)} vezes`);
+                visitasAoSite = data.visitasAoSite
             }
             /* MANTER AQUI PARA FUTUROS USOS
             if (data.timestamp) {
                 lines.push(`🕒 Atualizado em: ${formatTimestampBR(data.timestamp)}`);
-                }
-                
-                
-                            lines.push("🎯 Meta de seguidores no Instagram: 1.000");
-                            lines.push("🎯 Meta de inscritos no YouTube: 3.000");
-                        if (data.ok !== undefined) {
-                            lines.push(`✅ Status do sistema: ${data.ok ? "Online" : "Indisponível"}`);
-                        }
+            }
+            lines.push("🎯 Meta de seguidores no Instagram: 1.000");
+            lines.push("🎯 Meta de inscritos no YouTube: 3.000");
+            if (data.ok !== undefined) {
+                lines.push(`✅ Status do sistema: ${data.ok ? "Online" : "Indisponível"}`);
+            }
             */
             bioEl.textContent = lines.join("\n");
         }
@@ -1349,7 +1351,7 @@
             sendPageVisitToGoogleAppsScript(PAGE_TRACK_VALUE);
         });
 
-        // Dispara a requisição assim que a página abre, sem esperar ação do usuário
+        // Dispara a requisição assim que a página abre, sem esperar ação do usuário nem download de imagens
         (async function initQuoteOnLoad() {
             try {
                 const data = await fetchSiteStats();
@@ -1371,6 +1373,7 @@
         const AVATAR_SRC = "avatar.jpg";
 
         document.querySelectorAll(".avatar-ring img, .modal-author-avatar").forEach((img) => {
+            img.decoding = "async";
             img.onerror = function () {
                 this.onerror = null;
                 this.src = window.FALLBACK_AVATAR;
@@ -1608,6 +1611,29 @@ Um dia de cada vez. 🤝
         let currentSlideIndex = 0;
         let touchStartX = 0;
 
+        function preloadAllPostImages(postList) {
+            const urls = new Set([AVATAR_SRC]);
+
+            postList.forEach((post) => {
+                if (post.image) urls.add(post.image);
+                if (Array.isArray(post.slides)) {
+                    post.slides.forEach((slide) => {
+                        if (typeof slide === "string") {
+                            urls.add(slide);
+                        } else if (slide && slide.image) {
+                            urls.add(slide.image);
+                        }
+                    });
+                }
+            });
+
+            urls.forEach((src) => {
+                const pre = new Image();
+                pre.decoding = "async";
+                pre.src = src;
+            });
+        }
+
         function renderCaptionWithLinks(container, text) {
             container.innerHTML = "";
             const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -1643,6 +1669,7 @@ Um dia de cada vez. 🤝
                     const img = document.createElement("img");
                     img.src = post.image;
                     img.alt = post.title;
+                    img.decoding = "async";
                     img.onerror = function () {
                         this.remove();
                         const fallback = document.createElement("span");
@@ -1709,6 +1736,7 @@ Um dia de cada vez. 🤝
                 const img = document.createElement("img");
                 img.src = imgSrc;
                 img.alt = `${post.title} (${slideIdx + 1} de ${totalSlides})`;
+                img.decoding = "async";
                 img.id = "modalTitle";
                 img.onerror = () => {
                     img.remove();
@@ -1736,7 +1764,7 @@ Um dia de cada vez. 🤝
                         <div class="tweet-card-box">
                             <div class="tweet-user-row">
                                 <div class="tweet-user-left">
-                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
+                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" decoding="async" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
                                     <div class="tweet-user-names">
                                         <span class="tweet-author-name">João Victor ${VERIFIED_SVG}</span>
                                         <span class="tweet-author-handle">@joaosembet</span>
@@ -1760,7 +1788,7 @@ Um dia de cada vez. 🤝
                         <div class="tweet-card-box">
                             <div class="tweet-user-row">
                                 <div class="tweet-user-left">
-                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
+                                    <img class="tweet-avatar" src="${AVATAR_SRC}" alt="João Victor" decoding="async" onerror="this.onerror=null;this.src=window.FALLBACK_AVATAR;">
                                     <div class="tweet-user-names">
                                         <span class="tweet-author-name">João Victor ${VERIFIED_SVG}</span>
                                         <span class="tweet-author-handle">@joaosembet</span>
@@ -1858,6 +1886,7 @@ Um dia de cada vez. 🤝
                     const img = document.createElement("img");
                     img.src = post.image;
                     img.alt = post.title;
+                    img.decoding = "async";
                     img.onerror = () => renderPlaceholderInModal(post);
 
                     if (post.link) {
@@ -1974,6 +2003,7 @@ Um dia de cada vez. 🤝
         });
 
         renderGrid();
+        preloadAllPostImages(posts);
     </script>
 </body>
 
